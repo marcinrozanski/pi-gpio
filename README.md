@@ -9,6 +9,7 @@ Linux systems, including Raspberry Pi OS.
 | --- | --- | --- |
 | [Blink LED](blink_led/) | LED and 220 ohm resistor | Blinks an LED using GPIO pin 11 |
 | [Button and LED](button_and_led/) | Pushbutton, LED, and 220 ohm resistor | Toggles the LED on each button press |
+| [Eight-LED chaser](8_led/) | 8 LEDs and 8 x 220 ohm resistors | Lights LEDs in sequence and back |
 
 ## Blink LED
 
@@ -21,7 +22,7 @@ The tested behavior is active-low: GPIO LOW turns the LED on and GPIO HIGH
 turns it off.
 
 ```bash
-python3 blink_led/blink_led.py
+python3 blink_led/main.py
 ```
 
 See the [blink LED instructions](blink_led/README.md) for the wiring diagram,
@@ -37,6 +38,17 @@ python3 button_and_led/main.py
 
 See the [button and LED instructions](button_and_led/README.md) for wiring and
 pin details.
+
+## Eight-LED chaser
+
+Run the eight-LED sequence from the project root:
+
+```bash
+python3 8_led/main.py
+```
+
+See the [eight-LED instructions](8_led/README.md) for wiring and GPIO pin
+mapping.
 
 ## GPIO setup on Debian GNU/Linux 13 (Trixie)
 

@@ -46,10 +46,10 @@ HIGH (off), and returns to HIGH (off) when stopped with `Ctrl+C`.
 
 ## Run the example
 
-From the project directory:
+From the project root:
 
 ```bash
-python3 blink_led/blink_led.py
+python3 blink_led/main.py
 ```
 
 The LED blinks continuously. Press `Ctrl+C` to stop the program. The script
@@ -70,7 +70,7 @@ the script releases the GPIO pin.
 ## Configuration
 
 The settings are defined near the top of
-[`blink_led.py`](./blink_led.py):
+[`main.py`](./main.py):
 
 ```python
 led_pin = 11       # Physical/BOARD pin number
