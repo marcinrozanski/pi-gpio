@@ -8,6 +8,7 @@ Linux systems, including Raspberry Pi OS.
 | Experiment | Hardware | Description |
 | --- | --- | --- |
 | [Blink LED](blink_led/) | LED and 220 ohm resistor | Blinks an LED using GPIO pin 11 |
+| [Button and LED](button_and_led/) | Pushbutton, LED, and 220 ohm resistor | Toggles the LED on each button press |
 
 ## Blink LED
 
@@ -25,6 +26,17 @@ python3 blink_led/blink_led.py
 
 See the [blink LED instructions](blink_led/README.md) for the wiring diagram,
 parts, and configuration details.
+
+## Button and LED
+
+Run the button-controlled LED example from the project root:
+
+```bash
+python3 button_and_led/main.py
+```
+
+See the [button and LED instructions](button_and_led/README.md) for wiring and
+pin details.
 
 ## GPIO setup on Debian GNU/Linux 13 (Trixie)
 
