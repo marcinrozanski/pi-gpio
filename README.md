@@ -3,6 +3,10 @@
 A small collection of Raspberry Pi GPIO experiments written for Debian-based
 Linux systems, including Raspberry Pi OS.
 
+The GPIO extension board and most the of components used here come from [SunFounder](https://www.sunfounder.com/)’s Super Kit for Raspberry Pi.
+
+Majority of code is based on https://github.com/sunfounder/Sunfounder_SuperKit_Python_code_for_RaspberryPi
+
 ## Experiments
 
 | Experiment | Hardware | Description |
