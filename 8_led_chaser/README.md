@@ -43,7 +43,7 @@ the corresponding GPIO LOW turns it on, and HIGH turns it off.
 From the project root:
 
 ```bash
-python3 8_led/main.py
+python3 8_led_chaser/main.py
 ```
 
 The sequence advances every 0.07 seconds. Press `Ctrl+C` to stop; the script

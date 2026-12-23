@@ -13,7 +13,7 @@ Majority of code is based on https://github.com/sunfounder/Sunfounder_SuperKit_P
 | --- | --- | --- |
 | [Blink LED](blink_led/) | LED and 220 ohm resistor | Blinks an LED using GPIO pin 11 |
 | [Button and LED](button_and_led/) | Pushbutton, LED, and 220 ohm resistor | Toggles the LED on each button press |
-| [Eight-LED chaser](8_led/) | 8 LEDs and 8 x 220 ohm resistors | Lights LEDs in sequence and back |
+| [Eight-LED chaser](8_led_chaser/) | 8 LEDs and 8 x 220 ohm resistors | Lights LEDs in sequence and back |
 | [Eight-LED PWM light show](8_led_light_show/) | 8 LEDs and 8 x 220 ohm resistors | Fades and animates LEDs with software PWM |
 
 ## Blink LED
@@ -49,10 +49,10 @@ pin details.
 Run the eight-LED sequence from the project root:
 
 ```bash
-python3 8_led/main.py
+python3 8_led_chaser/main.py
 ```
 
-See the [eight-LED instructions](8_led/README.md) for wiring and GPIO pin
+See the [eight-LED instructions](8_led_chaser/README.md) for wiring and GPIO pin
 mapping.
 
 ## Eight-LED PWM light show
