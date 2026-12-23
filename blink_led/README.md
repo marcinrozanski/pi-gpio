@@ -13,7 +13,7 @@ Pi and the `RPi.GPIO` Python library.
 The script uses physical pin 11 (BCM/GPIO 17) as a low-side switch with the
 BOARD pin numbering scheme:
 
-![Photo of the LED circuit and GPIO header wiring](wiring.jpg)
+![Photo of the LED circuit and GPIO header wiring](media/wiring.jpg)
 
 The GPIO extension board shown in the photo is from SunFounder’s Super Kit for
 Raspberry Pi.

@@ -10,6 +10,10 @@ and then back in reverse. It uses `RPi.GPIO` in BCM numbering mode.
 - 8 x 220 ohm current-limiting resistors (one per LED)
 - Breadboard and jumper wires
 
+![Photo of the eight-LED chaser circuit](media/wiring.jpg)
+
+![Eight-LED chaser running](media/led_chaser.gif)
+
 Connect each LED and resistor in series between 3.3 V and its listed GPIO pin:
 
 ```text

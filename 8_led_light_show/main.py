@@ -9,6 +9,8 @@ import RPi.GPIO as GPIO
 PINS = (17, 18, 27, 22, 23, 24, 25, 4)
 PWM_FREQUENCY = 200
 FRAME_DELAY = 0.025
+SPARSE_FRAME_DELAY = 0.07
+EFFECT_DURATION = 10.0
 
 
 def set_levels(channels, brightness_levels):
@@ -21,18 +23,30 @@ def set_all(channels, brightness):
     set_levels(channels, [brightness] * len(channels))
 
 
+def run_for_duration(frame_delay, update_frame):
+    deadline = time.monotonic() + EFFECT_DURATION
+    frame = 0
+    while time.monotonic() < deadline:
+        update_frame(frame)
+        frame += 1
+        remaining = deadline - time.monotonic()
+        if remaining > 0:
+            time.sleep(min(frame_delay, remaining))
+
+
 def breathing(channels):
-    for _ in range(2):
-        for frame in range(201):
-            phase = 2.0 * math.pi * frame / 200.0
-            brightness = 50.0 - 50.0 * math.cos(phase)
-            set_all(channels, brightness)
-            time.sleep(FRAME_DELAY)
+    def update_frame(frame):
+        phase = 2.0 * math.pi * (frame % 200) / 200.0
+        brightness = 50.0 - 50.0 * math.cos(phase)
+        set_all(channels, brightness)
+
+    run_for_duration(FRAME_DELAY, update_frame)
 
 
 def traveling_wave(channels):
     count = len(channels)
-    for frame in range(240):
+
+    def update_frame(frame):
         levels = [
             50.0 + 50.0 * math.sin(
                 2.0 * math.pi * frame / 48.0 - 2.0 * math.pi * index / count
@@ -40,29 +54,34 @@ def traveling_wave(channels):
             for index in range(count)
         ]
         set_levels(channels, levels)
-        time.sleep(FRAME_DELAY)
+
+    run_for_duration(FRAME_DELAY, update_frame)
 
 
 def comet(channels):
     count = len(channels)
     tail = (100.0, 48.0, 22.0, 8.0)
-    for head in range(count * 6):
+
+    def update_frame(head):
         levels = []
         for index in range(count):
             distance = (head - index) % count
             levels.append(tail[distance] if distance < len(tail) else 0.0)
         set_levels(channels, levels)
-        time.sleep(0.07)
+
+    run_for_duration(SPARSE_FRAME_DELAY, update_frame)
 
 
 def sparkles(channels):
     count = len(channels)
-    for _ in range(160):
+
+    def update_frame(_frame):
         levels = [0.0] * count
         for index in random.sample(range(count), random.randint(1, 3)):
             levels[index] = random.choice((35.0, 60.0, 85.0, 100.0))
         set_levels(channels, levels)
-        time.sleep(0.07)
+
+    run_for_duration(SPARSE_FRAME_DELAY, update_frame)
 
 
 def run_show(channels):
